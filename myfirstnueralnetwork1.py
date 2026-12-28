@@ -20,11 +20,11 @@ class Model(nn.Module):
   def __init__(self,in_features=4,h1=8,h2=8,out_features=3):
     super().__init__()
     self.fc1=nn.Linear(in_features,h1)#fc=fully connected
-    self.fc1=nn.Linear(h1,h2)#moving from h1 to h2
+    self.fc2=nn.Linear(h1,h2)#moving from h1 to h2
     self.out=nn.Linear(h2,out_features)
   #creating a function to move forward(forward propagation)
   def forward(self,x):
-    x=F.relu(self.fc1(x))#relu stands for rectified linear unit,it computation checks if op is less than 0 if so leaves it else uses it for further compute
+    x=F.relu(self.fc1(x))#relu stands for rectified linear unit,it outputs 0 for negative inputs and passes positive inputs through unchanged
     x=F.relu(self.fc2(x))#second layer
     x=self.out(x)
     return x
